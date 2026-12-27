@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Candidatures vendeurs — Console{% endblock %}
+{% block content %}
+{% include "includes/site_header.html" with active_page="gestion" header_variant="catalog" %}
+<main class="studio-page"><div class="wrap"><a class="studio-back" href="{% url 'staff_console' %}">← Console de gestion</a><header class="studio-heading"><div><p class="section-kicker">CRÉATEURS</p><h1>Candidatures vendeurs</h1><p>Étudiez les demandes et accordez l'accès au rôle vendeur.</p></div></header>
+  <div class="studio-table-wrap"><table class="studio-table"><thead><tr><th>Candidat</th><th>Expertise / message</th><th>Contact</th><th>Statut</th></tr></thead><tbody>{% for application in applications %}<tr><td><strong>{{ application.full_name }}</strong><small>Reçue le {{ application.submitted_at|date:"d/m/Y" }}</small></td><td><strong>{{ application.expertise }}</strong><small>{{ application.message|truncatewords:24 }}</small></td><td><a href="mailto:{{ application.email }}">{{ application.email }}</a>{% if application.phone %}<small>{{ application.phone }}</small>{% endif %}</td><td><form method="post" action="{% url 'staff_application_update' application.id %}" class="studio-inline-form">{% csrf_token %}<select name="status">{% for value,label in application_statuses %}<option value="{{ value }}" {% if application.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button type="submit">Enregistrer</button></form></td></tr>{% empty %}<tr><td colspan="4">Aucune candidature reçue.</td></tr>{% endfor %}</tbody></table></div>
+</div></main>
+{% endblock %}

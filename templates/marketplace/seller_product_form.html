@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{% if product %}Modifier{% else %}Créer{% endif %} une offre — ZENOGLOBE ACADEMY{% endblock %}
+{% block content %}
+{% include "includes/site_header.html" with active_page="vendeur" header_variant="catalog" %}
+<main class="seller-product-page wrap">
+  <a class="course-back" href="{% url 'seller_products' %}">← Mes offres</a>
+  <section class="seller-product-panel">
+    <header><p class="section-kicker">ESPACE CRÉATEUR</p><h1>{% if product %}Modifier l'offre{% else %}Créer une nouvelle offre{% endif %}</h1><p>Complétez les informations, ajoutez un visuel et joignez le contenu que vous proposez.</p>
+      {% if product %}<span class="seller-product-status">{{ product.get_review_status_display }}</span>{% endif %}</header>
+    <form method="post" enctype="multipart/form-data" class="seller-product-form">
+      {% csrf_token %}
+      {% if messages %}<div class="seller-product-message">{% for message in messages %}{{ message }}{% endfor %}</div>{% endif %}
+      {% if form.non_field_errors %}<div class="seller-form-errors">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}<div class="seller-product-field{% if field.name == 'description' or field.name == 'access_conditions' %} seller-product-field-wide{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+        {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+        {% for error in field.errors %}<small class="seller-field-error">{{ error }}</small>{% endfor %}
+        {% if field.name == 'cover_image' and product.cover_image %}<small>Visuel actuel : <a href="{{ product.cover_image.url }}" target="_blank" rel="noopener">voir l'image</a></small>{% endif %}
+        {% if field.name == 'file' and product.file %}<small>Fichier actuel : <a href="{{ product.file.url }}" target="_blank" rel="noopener">{{ product.file.name }}</a></small>{% endif %}
+      </div>{% endfor %}
+      <div class="seller-product-actions">
+        <button class="button button-secondary" name="action" value="draft" type="submit">Enregistrer le brouillon</button>
+        <button class="button button-secondary" name="action" value="preview" type="submit">Enregistrer et prévisualiser</button>
+        <button class="button button-primary" name="action" value="submit" type="submit">Soumettre à validation</button>
+      </div>
+      <p class="seller-product-note">La publication devient visible dans le catalogue après validation par l'équipe ZENOBEGLOBE.</p>
+    </form>
+  </section>
+</main>
+{% endblock %}

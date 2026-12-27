@@ -1,0 +1,81 @@
+{% load static %}
+<header class="site-header{% if header_variant == 'catalog' %} catalog-header{% endif %}">
+  <div class="header-inner wrap">
+    <a class="brand" href="/" aria-label="ZENOBEGLOBE, accueil">
+      <span class="brand-mark"><img src="{% static 'images/logo-cropped.jpeg' %}" alt=""></span>
+      <span class="brand-name">ZENOBEGLOBE<span>MARKETPLACE</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      {% if user.is_authenticated and user.role == "instructor" %}
+        <a class="{% if active_page == 'home' %}active{% endif %}" href="/">Accueil</a>
+        <a href="/#categories">Cat&eacute;gories</a>
+        <a class="{% if active_page == 'catalogue' %}active{% endif %}" href="{% url 'marketplace_list' %}">Catalogue</a>
+        <a class="{% if active_page == 'evenements' %}active{% endif %}" href="/#evenements">&Eacute;v&eacute;nements</a>
+        <a class="{% if active_page == 'profil' %}active{% endif %}" href="{% url 'accounts:profile' %}">Profil</a>
+        <details class="seller-more-menu{% if active_page == 'formateur' or active_page == 'vendeur' or active_page == 'revenus' or active_page == 'gestion' or active_page == 'gestion-evenements' %} has-active{% endif %}">
+          <summary>Plus <span aria-hidden="true">&#9662;</span></summary>
+          <div class="seller-more-panel">
+            <a href="{% url 'cart_detail' %}">Panier</a>
+            <a href="{% url 'order_history' %}">Mes achats</a>
+            <a class="{% if active_page == 'formateur' %}active{% endif %}" href="{% url 'instructor_dashboard' %}">Studio cr&eacute;ateur</a>
+            <a class="{% if active_page == 'vendeur' %}active{% endif %}" href="{% url 'seller_products' %}">Mes offres</a>
+            <a class="{% if active_page == 'revenus' %}active{% endif %}" href="{% url 'creator_finances' %}">Mes revenus</a>
+            <a class="{% if active_page == 'gestion-evenements' %}active{% endif %}" href="{% url 'creator_event_list' %}">G&eacute;rer mes &eacute;v&eacute;nements</a>
+            <a href="{% url 'accounts:sessions' %}">Mes sessions</a>
+            {% if user.is_staff %}<a class="{% if active_page == 'gestion' %}active{% endif %}" href="{% url 'staff_console' %}">Console de gestion</a><a href="{% url 'admin:index' %}">Administration Django</a>{% endif %}
+          </div>
+        </details>
+      {% else %}
+        <a class="{% if active_page == 'home' %}active{% endif %}" href="/">Accueil</a>
+        <a class="{% if active_page == 'catalogue' %}active{% endif %}" href="{% url 'marketplace_list' %}">Catalogue</a>
+        <a class="{% if active_page == 'panier' %}active{% endif %}" href="{% url 'cart_detail' %}">Panier</a>
+        {% if user.is_authenticated %}<a class="{% if active_page == 'achats' %}active{% endif %}" href="{% url 'order_history' %}">Mes achats</a>{% endif %}
+        <a href="/#categories">Cat&#233;gories</a>
+        <a href="/#evenements">&#201;v&#233;nements</a>
+        {% if user.is_authenticated %}
+          {% if user.role == "instructor" %}<a class="{% if active_page == 'formateur' %}active{% endif %}" href="{% url 'instructor_dashboard' %}">Studio cr&#233;ateur</a><a href="{% url 'seller_products' %}">Mes produits</a>
+          {% else %}<a class="{% if active_page == 'apprenant' %}active{% endif %}" href="{% url 'student_dashboard' %}">Mon espace</a>{% endif %}
+          <a class="{% if active_page == 'profil' %}active{% endif %}" href="{% url 'accounts:profile' %}">Mon profil</a>
+          {% if user.is_staff %}<a href="{% url 'staff_console' %}">Console de gestion</a><a href="{% url 'admin:index' %}">Administration Django</a>{% endif %}
+        {% endif %}
+      {% endif %}
+    </nav>
+    <div class="header-actions">
+      {% if user.is_authenticated %}
+        {% if user.role == "instructor" %}
+          <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="login-link header-logout" type="submit">Se d&#233;connecter</button></form>
+        {% else %}
+          <span class="role-pill">Acheteur</span>
+          <a class="login-link" href="{% url 'accounts:profile' %}">Profil</a>
+          <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="login-link header-logout" type="submit">Se d&#233;connecter</button></form>
+        {% endif %}
+      {% else %}
+        <a class="login-link" href="{% url 'accounts:login' %}">Se connecter</a>
+        <a class="signup-button" href="{% url 'accounts:signup' %}">S&#39;inscrire</a>
+      {% endif %}
+    </div>
+    <details class="mobile-menu">
+      <summary aria-label="Ouvrir le menu">&#9776;</summary>
+      <nav aria-label="Navigation mobile">
+        {% if user.is_authenticated and user.role == "instructor" %}
+          <a href="/">Accueil</a><a href="/#categories">Cat&#233;gories</a><a href="{% url 'marketplace_list' %}">Catalogue</a><a href="/#evenements">&#201;v&#233;nements</a><a href="{% url 'accounts:profile' %}">Profil</a>
+          <details class="seller-mobile-more"><summary>Plus d&rsquo;options</summary><div>
+            <a href="{% url 'cart_detail' %}">Panier</a><a href="{% url 'order_history' %}">Mes achats</a><a href="{% url 'instructor_dashboard' %}">Studio cr&#233;ateur</a><a href="{% url 'seller_products' %}">Mes offres</a><a href="{% url 'creator_finances' %}">Mes revenus</a><a href="{% url 'creator_event_list' %}">G&#233;rer mes &#233;v&#233;nements</a><a href="{% url 'accounts:sessions' %}">Mes sessions</a>
+            {% if user.is_staff %}<a href="{% url 'staff_console' %}">Console de gestion</a><a href="{% url 'admin:index' %}">Administration Django</a>{% endif %}
+          </div></details>
+          <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit">Se d&#233;connecter</button></form>
+        {% else %}
+          <a href="/">Accueil</a><a href="{% url 'marketplace_list' %}">Catalogue</a><a href="{% url 'cart_detail' %}">Panier</a>{% if user.is_authenticated %}<a href="{% url 'order_history' %}">Mes achats</a>{% endif %}
+          <a href="/#categories">Cat&#233;gories</a><a href="/#evenements">&#201;v&#233;nements</a>
+          {% if user.is_authenticated %}
+            {% if user.role == "instructor" %}<a class="mobile-greeting" href="{% url 'instructor_dashboard' %}">Studio cr&#233;ateur</a><a href="{% url 'seller_products' %}">Mes produits</a>
+            {% else %}<a class="mobile-greeting" href="{% url 'student_dashboard' %}">Mon espace</a>{% endif %}
+            <a href="{% url 'accounts:profile' %}">Mon profil</a><a href="{% url 'accounts:sessions' %}">Mes sessions</a>
+            {% if user.is_staff %}<a href="{% url 'staff_console' %}">Console de gestion</a><a href="{% url 'admin:index' %}">Administration Django</a>{% endif %}
+            <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit">Se d&#233;connecter</button></form>
+          {% else %}<a href="{% url 'accounts:login' %}">Se connecter</a><a class="mobile-signup" href="{% url 'accounts:signup' %}">S&#39;inscrire</a>{% endif %}
+        {% endif %}
+      </nav>
+    </details>
+  </div>
+</header>

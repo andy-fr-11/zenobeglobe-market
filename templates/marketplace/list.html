@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Catalogue — ZENOBEGLOBE Marketplace<script>
+  (() => {
+    const form = document.getElementById("market-filter-form");
+    if (!form) return;
+    form.querySelectorAll("select, input[type=number]").forEach((control) => {
+      control.addEventListener("change", () => form.requestSubmit());
+    });
+  })();
+</script>
+{% endblock %}
+{% block content %}
+{% include "includes/site_header.html" with active_page="catalogue" header_variant="catalog" %}
+<main class="market-catalog-page">
+  <section class="catalog-hero market-catalog-hero"><div class="wrap"><p class="section-kicker">APPRENDRE, CR&Eacute;ER, PROGRESSER</p><h1>Un catalogue.<br><strong>Plusieurs fa&ccedil;ons d'avancer.</strong></h1><p>Formations, guides, mod&egrave;les, outils et ressources pour apprendre et faire avancer vos projets.</p>
+    <form class="catalog-search" method="get"><input type="hidden" name="type" value="{{ selected_type }}"><input type="hidden" name="categorie" value="{{ selected_category }}"><input type="hidden" name="niveau" value="{{ selected_level }}"><input type="hidden" name="createur" value="{{ selected_creator }}"><input type="hidden" name="prix" value="{{ price_mode }}"><input type="hidden" name="prix_min" value="{{ min_price }}"><input type="hidden" name="prix_max" value="{{ max_price }}"><input type="hidden" name="tri" value="{{ sort_by }}"><input type="search" name="q" placeholder="Rechercher une formation, un guide, un outil..." value="{{ search_query }}" aria-label="Rechercher dans tout le catalogue"><button type="submit">Rechercher <span>&#8594;</span></button></form>
+  </div></section>
+  <section class="catalog-content wrap market-catalog-content">
+    <aside class="catalog-filters"><h2>Filtrer</h2><form method="get" class="market-filter-form" id="market-filter-form">
+      {% if search_query %}<input type="hidden" name="q" value="{{ search_query }}">{% endif %}
+      <label for="market-type">Type de produit</label><select id="market-type" name="type"><option value="">Tout le catalogue</option><option value="formation" {% if selected_type == "formation" %}selected{% endif %}>Formations</option>{% for value,label in product_types %}<option value="{{ value }}" {% if selected_type == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+      <label for="market-category">Domaine</label><select id="market-category" name="categorie"><option value="">Tous les domaines</option>{% for value,label in categories %}<option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+      <label for="market-level">Niveau (formations)</label><select id="market-level" name="niveau"><option value="">Tous les niveaux</option>{% for value,label in levels %}<option value="{{ value }}" {% if selected_level == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+      <label for="market-creator">Créateur</label><select id="market-creator" name="createur"><option value="">Tous les créateurs</option>{% for creator in creators %}<option value="{{ creator.pk }}" {% if selected_creator == creator.pk|stringformat:'s' %}selected{% endif %}>{{ creator.get_full_name|default:creator.username }}</option>{% endfor %}</select>
+      <label for="market-price-mode">Prix</label><select id="market-price-mode" name="prix"><option value="all" {% if price_mode == "all" %}selected{% endif %}>Gratuit et payant</option><option value="free" {% if price_mode == "free" %}selected{% endif %}>Gratuit</option><option value="paid" {% if price_mode == "paid" %}selected{% endif %}>Payant</option></select>
+      <div class="market-price-range"><label for="market-price-min">Prix minimum (FCFA)</label><input id="market-price-min" type="number" name="prix_min" min="0" value="{{ min_price }}" placeholder="0"><label for="market-price-max">Prix maximum (FCFA)</label><input id="market-price-max" type="number" name="prix_max" min="0" value="{{ max_price }}" placeholder="Sans limite"></div>
+      <label for="market-sort">Trier par</label><select id="market-sort" name="tri">{% for value,label in sort_options %}<option value="{{ value }}" {% if sort_by == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+      {% if price_error %}<p class="field-error" role="alert">Le prix minimum doit être inférieur ou égal au prix maximum.</p>{% endif %}
+      <button class="button button-primary" type="submit">Appliquer les filtres</button>{% if selected_type or selected_category or selected_level or selected_creator or price_mode != "all" or min_price or max_price or sort_by != "newest" %}<a class="market-filter-reset" href="{% url 'marketplace_list' %}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}">Effacer les filtres</a>{% endif %}
+    </form></aside>
+    <div class="catalog-results">
+      <div class="catalog-results-head"><div><p class="section-kicker">TOUTES LES OFFRES</p><h2>La marketplace ZENOBEGLOBE</h2></div><span>{{ total_offer_count }} offre{{ total_offer_count|pluralize:"s" }}</span></div>
+      {% if offers %}<div class="course-grid">
+        {% for offer in offers %}{% if offer.catalog_kind == "formation" %}{% include "marketplace/_course_card.html" with course=offer %}{% else %}{% include "marketplace/_product_card.html" with product=offer %}{% endif %}{% endfor %}
+      </div>
+      {% if page_obj.paginator.num_pages > 1 %}<nav class="catalog-pagination" aria-label="Pagination du catalogue">
+        {% if page_obj.has_previous %}<a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">← Précédent</a>{% endif %}
+        <span>Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}<a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Suivant →</a>{% endif %}
+      </nav>{% endif %}
+      {% else %}<div class="catalog-empty"><span>&#9671;</span><h3>{% if search_query %}Aucun résultat{% else %}Le catalogue se prépare{% endif %}</h3><p>{% if search_query %}Essaie un autre terme ou modifie les filtres.{% else %}Les formations et les ressources seront publiées ici.{% endif %}</p></div>{% endif %}
+    </div>
+  </section>
+</main>
+{% endblock %}

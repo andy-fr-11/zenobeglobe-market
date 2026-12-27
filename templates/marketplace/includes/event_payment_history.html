@@ -1,0 +1,11 @@
+{% if reservation.payment_transactions.all %}
+  <section class="event-payment-history">
+    <h2>Historique des paiements</h2>
+    {% for payment in reservation.payment_transactions.all %}
+      <article>
+        <strong>{% if payment.provider == 'whatsapp-manual' %}WhatsApp &middot; demande de paiement{% else %}Notch Pay{% endif %} &middot; {{ payment.get_status_display }}</strong>
+        <span>{{ payment.created_at|date:"d/m/Y H:i" }} &middot; {{ payment.amount_fcfa }} {{ payment.currency }}{% if payment.failure_reason %} &middot; {{ payment.failure_reason }}{% endif %}</span>
+      </article>
+    {% endfor %}
+  </section>
+{% endif %}

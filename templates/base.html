@@ -1,0 +1,37 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090914">
+  <title>{% block title %}ZENOGLOBE ACADEMY{% endblock %}</title>
+  <meta name="description" content="Développez vos compétences avec ZENOGLOBE ACADEMY : apprenez, pratiquez et réalisez des projets concrets.">
+  <link rel="icon" href="{% static 'images/logo-cropped.jpeg' %}" type="image/jpeg">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}?v=20261217-1">
+</head>
+<body>
+  {% if messages %}<div class="global-messages wrap" role="status">{% for message in messages %}<div class="global-message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% block content %}{% endblock %}
+  <script>
+    const revealTargets = document.querySelectorAll(".section-heading, .domain-card, .catalogue-note, .approach-copy, .approach-steps article, .about-panel, .footer-brand, .footer-col, .footer-contact");
+    revealTargets.forEach((element) => element.classList.add("reveal"));
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); } });
+      }, { threshold: 0.14 });
+      revealTargets.forEach((element) => revealObserver.observe(element));
+    } else { revealTargets.forEach((element) => element.classList.add("is-visible")); }
+    document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+      const input = document.getElementById(button.getAttribute("aria-controls"));
+      if (!input) return;
+      button.addEventListener("click", () => {
+        const showPassword = input.type === "password";
+        input.type = showPassword ? "text" : "password";
+        button.textContent = showPassword ? "Masquer" : "Afficher";
+        button.setAttribute("aria-pressed", String(showPassword));
+        button.setAttribute("aria-label", showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe");
+      });
+    });
+  </script></body>
+</html>

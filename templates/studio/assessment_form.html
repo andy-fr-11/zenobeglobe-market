@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{% if assessment.pk %}Modifier{% else %}Créer{% endif %} une évaluation — Studio{% endblock %}
+{% block content %}
+{% include "includes/site_header.html" with active_page="formateur" header_variant="catalog" %}
+<main class="studio-page"><div class="wrap"><a class="studio-back" href="{% url 'studio_course_content' course.id %}">← {{ course.title }}</a>
+  <section class="studio-form-panel"><header><p class="section-kicker">ÉVALUATION</p><h1>{% if assessment.pk %}Modifier l'évaluation{% else %}Créer une évaluation{% endif %}</h1><p>Ajoutez les questions, les choix de réponse et indiquez la bonne réponse.</p></header>
+    <form method="post" class="studio-form">{% csrf_token %}{% if form.non_field_errors %}<div class="studio-form-errors">{{ form.non_field_errors }}</div>{% endif %}<h2>Paramètres</h2>{% for field in form %}<div class="studio-field{% if field.name == 'instructions' %} wide{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}
+      <div class="studio-question-set"><h2>Questions</h2>{{ question_formset.management_form }}{% if question_formset.non_form_errors %}<div class="studio-form-errors">{{ question_formset.non_form_errors }}</div>{% endif %}
+        {% for question_form in question_formset %}<fieldset class="studio-question"><legend>Question {{ forloop.counter }}{% if question_form.instance.pk %} · existante{% endif %}</legend>{{ question_form.id }}{% for field in question_form %}{% if field.name != 'id' and field.name != 'DELETE' %}<div class="studio-field{% if field.name == 'prompt' %} wide{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endif %}{% endfor %}{% if question_form.instance.pk %}<label class="studio-delete">{{ question_form.DELETE }} Supprimer cette question</label>{% endif %}</fieldset>{% endfor %}
+      </div><div class="studio-form-actions"><button class="button button-primary" type="submit">Enregistrer l'évaluation <span>→</span></button><a class="button button-secondary" href="{% url 'studio_course_content' course.id %}">Annuler</a></div>
+    </form>
+  </section>
+</div></main>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Utilisateurs — Console{% endblock %}
+{% block content %}
+{% include "includes/site_header.html" with active_page="gestion" header_variant="catalog" %}
+<main class="studio-page"><div class="wrap"><a class="studio-back" href="{% url 'staff_console' %}">← Console de gestion</a><header class="studio-heading"><div><p class="section-kicker">COMPTES ET ACCÈS</p><h1>Utilisateurs</h1><p>Gérez le rôle marketplace, l'activation du compte et la vérification de l'adresse.</p></div></header>
+  {% if messages %}<div class="studio-messages">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+  <div class="studio-table-wrap"><table class="studio-table"><thead><tr><th>Compte</th><th>Inscription</th><th>Rôle et accès</th></tr></thead><tbody>{% for member in page_obj %}<tr><td><strong>{{ member.get_full_name|default:member.username }}</strong><small>{{ member.email }}</small></td><td>{{ member.date_joined|date:"d/m/Y" }}</td><td>{% if member.pk == request.user.pk %}Administrateur connecté · {{ member.get_role_display }}{% else %}<form method="post" action="{% url 'staff_user_update' member.id %}" class="studio-user-form">{% csrf_token %}<label>Rôle {{ member.management_form.role }}</label><label>{{ member.management_form.is_active }} Compte actif</label><label>{{ member.management_form.email_verified }} Adresse vérifiée</label><button type="submit">Enregistrer</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+  {% if page_obj.paginator.num_pages > 1 %}<nav class="studio-pagination">{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">← Précédent</a>{% endif %}<span>Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Suivant →</a>{% endif %}</nav>{% endif %}
+</div></main>
+{% endblock %}

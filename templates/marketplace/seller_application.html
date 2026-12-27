@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Devenir vendeur — ZENOBEGLOBE{% endblock %}
+{% block content %}
+{% include "includes/site_header.html" with active_page="vendeur" header_variant="catalog" %}
+<main class="seller-application-page wrap">
+  <a class="course-back" href="/">&#8592; Retour &agrave; l'accueil</a>
+  <section class="seller-application-panel">
+    <div class="seller-application-intro"><p class="section-kicker">REJOINDRE LA MARKETPLACE</p><h1>Faites d&eacute;couvrir <strong>votre expertise.</strong></h1><p>Pr&eacute;sentez-nous vos comp&eacute;tences et les formations ou ressources que vous souhaitez proposer. Notre &eacute;quipe examinera votre candidature.</p></div>
+    <form method="post" class="seller-application-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="seller-form-errors">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}<div class="seller-form-field"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span aria-hidden="true"> *</span>{% endif %}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="seller-field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}
+      <button class="button button-primary" type="submit">Envoyer ma candidature <span>&#8594;</span></button>
+    </form>
+  </section>
+</main>
+{% endblock %}

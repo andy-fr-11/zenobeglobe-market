@@ -1,0 +1,6 @@
+Bonjour {{ user.first_name|default:user.username }},
+
+Confirmez votre adresse e-mail pour activer votre compte ZENOBEGLOBE :
+{{ verification_url }}
+
+Ce lien expire dans 24 heures. Si vous n’êtes pas à l’origine de cette demande, ignorez ce message.

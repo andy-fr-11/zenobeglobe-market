@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}ZENOBEGLOBE &#8212; Marketplace de connaissances et ressources{% endblock %}
+{% block content %}
+{% include "includes/site_header.html" with active_page="home" header_variant="hero" %}
+<main class="marketplace-home">
+  <section class="marketplace-hero">
+    <img class="marketplace-hero-photo" src="{% static 'images/zenobeglobe-hero.jpg' %}" alt="">
+    <div class="marketplace-hero-shade"></div>
+    <div class="wrap marketplace-hero-content">
+      <div class="marketplace-hero-copy">
+        <p class="market-kicker"><span></span> LE SAVOIR SE PARTAGE. LES OPPORTUNIT&#201;S SE CR&#201;ENT.</p>
+        <h1>Apprenez, cr&#233;ez<br>et <strong>faites grandir</strong><br>vos projets.</h1>
+        <p class="marketplace-hero-copy-text">Formations, ressources num&#233;riques et expertise : trouvez les connaissances dont vous avez besoin, ou partagez les v&#244;tres.</p>
+        <form class="market-search" method="get" action="{% url 'marketplace_list' %}">
+          <label class="visually-hidden" for="market-search">Rechercher une formation ou une ressource</label>
+          <input id="market-search" type="search" name="q" placeholder="Que souhaitez-vous apprendre ou trouver ?">
+          <button type="submit">Rechercher <span>&#8594;</span></button>
+        </form>
+        <div class="marketplace-hero-links"><a class="button button-primary" href="{% url 'marketplace_list' %}">Explorer le catalogue <span>&#8599;</span></a><a class="button button-secondary" href="mailto:zenobeglobe@gmail.com?subject=Devenir%20vendeur">Devenir vendeur</a></div>
+      </div>
+      <div class="marketplace-visual" aria-hidden="true">
+        <div class="visual-halo"></div><div class="visual-orbit visual-orbit-one"></div><div class="visual-orbit visual-orbit-two"></div>
+        <div class="visual-main-card">
+          <div class="visual-cover"><div class="visual-browser"><i></i><i></i><i></i></div><div class="visual-code"><span></span><span></span><span></span><span></span><span></span></div><div class="visual-cube"><b>Z</b></div><div class="visual-cover-label">APPRENDRE EN PRATIQUANT</div></div>
+          <div class="visual-main-info"><div><small>FORMATION EN VEDETTE</small><strong>{% if popular_courses %}{{ popular_courses.0.title }}{% else %}Le savoir, en pratique{% endif %}</strong></div><span class="visual-arrow">&#8599;</span></div>
+          <div class="visual-progress"><i></i></div>
+        </div>
+        <div class="visual-float visual-resource"><span class="visual-file-icon">PDF</span><div><small>RESSOURCE</small><strong>Guides &amp; outils</strong></div><b>&#8599;</b></div>
+        <div class="visual-float visual-live"><span class="visual-live-icon">&#10022;</span><div><small>EN DIRECT</small><strong>Ateliers &amp; masterclass</strong></div></div>
+        <div class="visual-rating"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong>Les connaissances<br>deviennent des projets.</strong></div>
+      </div>
+    </div>
+    <a class="market-scroll" href="#categories">Explorer <span>&#8595;</span></a>
+  </section>
+
+  <section class="marketplace-intro" id="presentation">
+    <div class="wrap marketplace-intro-grid">
+      <div class="marketplace-intro-heading">
+        <p class="section-kicker">BIENVENUE SUR ZENOBEGLOBE</p>
+        <h2>La marketplace qui relie <strong>ceux qui apprennent</strong> et ceux qui transmettent.</h2>
+      </div>
+      <div class="marketplace-intro-copy">
+        <p>ZENOBEGLOBE est un espace de partage et de vente de savoirs. Les apprenants y trouvent des formations pratiques, des guides et des ressources num&eacute;riques pour faire avancer leurs projets. Les experts et cr&eacute;ateurs peuvent y publier leurs contenus et les proposer &agrave; une communaut&eacute; qui apprend.</p>
+        <p>Parcourez les domaines, comparez les offres et choisissez votre prochaine comp&eacute;tence ou ressource.</p>
+        <div class="marketplace-intro-actions"><a class="button button-primary" href="{% url 'marketplace_list' %}">Explorer la marketplace <span>&#8599;</span></a><a class="marketplace-intro-link" href="{% url 'seller_application' %}">Je veux partager mon expertise <span>&#8594;</span></a></div>
+      </div>
+      <div class="marketplace-intro-points"><article><span>01</span><div><strong>Apprendre</strong><p>Des formations structur&eacute;es pour acqu&eacute;rir des comp&eacute;tences utiles.</p></div></article><article><span>02</span><div><strong>Se professionnaliser</strong><p>Des ressources et des projets concrets pour passer &agrave; la pratique.</p></div></article><article><span>03</span><div><strong>Transmettre</strong><p>Un espace pour les cr&eacute;ateurs qui veulent valoriser leur expertise.</p></div></article></div>
+    </div>
+  </section>
+  <section class="market-section market-categories" id="categories"><div class="wrap">
+    <div class="market-section-heading"><div><p class="section-kicker">UN CATALOGUE POUR VOS PROJETS</p><h2>Explorez les domaines<br><strong>qui vous font avancer.</strong></h2></div><a href="{% url 'marketplace_list' %}">Tout le catalogue <span>&#8599;</span></a></div>
+    <div class="market-category-grid">{% for value,label in categories %}<a class="market-category-card" href="{% url 'marketplace_list' %}?categorie={{ value }}"><span class="market-category-icon">&#9671;</span><strong>{{ label }}</strong><span>D&#233;couvrir <b>&#8594;</b></span></a>{% endfor %}</div>
+  </div></section>
+
+  <section class="market-section market-popular"><div class="wrap">
+    <div class="market-section-heading"><div><p class="section-kicker">CE QUI INT&#201;RESSE LA COMMUNAUT&#201;</p><h2>Les formations <strong>populaires.</strong></h2></div><a href="{% url 'marketplace_list' %}">Voir le catalogue <span>&#8599;</span></a></div>
+    {% if popular_courses %}<div class="market-course-grid">{% for course in popular_courses %}{% include "marketplace/_course_card.html" with course=course %}{% endfor %}</div>{% else %}<div class="market-empty">Les premi&#232;res offres seront bient&#244;t disponibles.</div>{% endif %}
+  </div></section>
+
+  <section class="market-section market-books"><div class="wrap">
+    <div class="market-section-heading"><div><p class="section-kicker">LIVRES &Eacute;DIT&Eacute;S ET S&Eacute;LECTIONN&Eacute;S</p><h2>Des livres &agrave; <strong>d&eacute;couvrir et lire.</strong></h2><p class="market-section-description">Consultez les extraits propos&eacute;s par les libraires et acc&eacute;dez aux versions autoris&eacute;es.</p></div><a href="{% url 'marketplace_list' %}?type=book">Voir les livres <span>&#8599;</span></a></div>
+    {% if recommended_books %}<div class="market-course-grid">{% for product in recommended_books %}{% include "marketplace/_product_card.html" with product=product %}{% endfor %}</div>{% else %}<div class="market-empty">Les livres recommand&eacute;s seront bient&ocirc;t affich&eacute;s ici.</div>{% endif %}
+  </div></section>
+
+  <section class="market-section market-digital-products"><div class="wrap">
+    <div class="market-section-heading"><div><p class="section-kicker">PRODUITS NUM&Eacute;RIQUES LES PLUS CONSULT&Eacute;S</p><h2>Guides, outils et <strong>ressources &agrave; d&eacute;couvrir.</strong></h2><p class="market-section-description">E-books, mod&egrave;les, documents pratiques, outils et packs cr&eacute;&eacute;s par la communaut&eacute;.</p></div><a href="{% url 'marketplace_list' %}">Voir toutes les offres <span>&#8599;</span></a></div>
+    {% if popular_products %}<div class="market-course-grid">{% for product in popular_products %}{% include "marketplace/_product_card.html" with product=product %}{% endfor %}</div>{% else %}<div class="market-empty market-products-empty">Les premi&egrave;res ressources et produits num&eacute;riques seront bient&ocirc;t publi&eacute;s. Consultez le catalogue pour explorer toutes les offres.</div>{% endif %}
+  </div></section>
+
+  <section class="market-section market-new"><div class="wrap">
+    <div class="market-section-heading"><div><p class="section-kicker">FRA&#206;CHEMENT PUBLI&#201;</p><h2>Les nouveaut&eacute;s.</h2></div><a href="{% url 'marketplace_list' %}">Tout voir <span>&#8599;</span></a></div>
+    {% if newest_courses or newest_products %}<div class="market-course-grid">{% for product in newest_products %}{% include "marketplace/_product_card.html" with product=product %}{% endfor %}{% for course in newest_courses %}{% include "marketplace/_course_card.html" with course=course %}{% endfor %}</div>{% else %}<div class="market-empty">De nouvelles offres arrivent bient&#244;t.</div>{% endif %}
+  </div></section>
+
+  <section class="market-section market-events" id="evenements"><div class="wrap">
+    <div class="market-section-heading"><div><p class="section-kicker">RENDEZ-VOUS DE LA COMMUNAUT&Eacute;</p><h2>&Eacute;v&eacute;nements <strong>&agrave; venir.</strong></h2></div></div>
+    {% if upcoming_events %}<div class="market-event-grid">{% for event in upcoming_events %}<article class="market-event-card{% if event.image_url %} has-poster{% endif %}">{% if event.image_url %}<a class="market-event-poster" href="{% url 'event_detail' event.slug %}" aria-label="Voir l'?v?nement {{ event.title }}"><img src="{{ event.image_url }}" alt="Affiche de {{ event.title }}"></a>{% else %}<div class="market-event-date"><strong>{{ event.starts_at|date:"d" }}</strong><span>{{ event.starts_at|date:"M"|upper }}</span></div>{% endif %}<div class="market-event-info"><p class="section-kicker">{{ event.get_event_type_display }}{% if event.city %} &middot; {{ event.city }}{% endif %}</p><h3><a href="{% url 'event_detail' event.slug %}">{{ event.title }}</a></h3><p>{{ event.summary }}</p><div class="market-event-meta"><span>{{ event.starts_at|date:"l j F Y" }} &middot; {{ event.starts_at|date:"H:i" }}</span>{% if event.venue %}<span>{{ event.venue }}</span>{% endif %}</div></div><a class="button button-primary market-event-action" href="{% url 'event_detail' event.slug %}">D?couvrir / r?server <span>&#8594;</span></a></article>{% endfor %}</div>{% else %}<div class="market-empty">Les prochains &eacute;v&eacute;nements seront annonc&eacute;s ici.</div>{% endif %}
+  </div></section>
+
+  <section class="market-section market-recommended"><div class="wrap">
+    <div class="market-section-heading"><div><p class="section-kicker">POUR BIEN COMMENCER</p><h2>Formations <strong>recommand&#233;es.</strong></h2></div><a href="{% url 'course_list' %}">Voir toutes les formations <span>&#8599;</span></a></div>
+    {% if recommended_courses %}<div class="market-course-grid">{% for course in recommended_courses %}{% include "marketplace/_course_card.html" with course=course %}{% endfor %}</div>{% else %}<div class="market-empty">Les recommandations s'afficheront avec les premi&#232;res offres.</div>{% endif %}
+  </div></section>
+
+  <section class="market-section market-creators"><div class="wrap">
+    <div class="market-section-heading"><div><p class="section-kicker">DES SAVOIRS TRANSMIS PAR DES EXPERTS</p><h2>Les cr&#233;ateurs <strong>&#224; d&#233;couvrir.</strong></h2></div><a href="{% url 'seller_application' %}">Proposer mon expertise <span>&#8599;</span></a></div>
+    {% if featured_creators %}<div class="creator-grid">{% for creator in featured_creators %}<article class="creator-card"><span class="creator-avatar">{{ creator.first_name|default:creator.username|slice:":1"|upper }}</span><div><h3>{{ creator.get_full_name|default:creator.username }}</h3><p>{{ creator.course_count }} formation{{ creator.course_count|pluralize }} &middot; {{ creator.product_count }} produit{{ creator.product_count|pluralize }}</p></div><a href="{% url 'marketplace_list' %}?createur={{ creator.id }}">D&#233;couvrir ses offres <span>&#8594;</span></a></article>{% endfor %}</div>{% else %}<div class="market-empty">Les cr&#233;ateurs seront mis en avant ici.</div>{% endif %}
+  </div></section>
+
+  <section class="market-section market-free"><div class="wrap">
+    <div class="market-section-heading"><div><p class="section-kicker">COMMENCEZ SANS FRAIS</p><h2>Les offres <strong>gratuites.</strong></h2></div><a href="{% url 'marketplace_list' %}?gratuit=1">Toutes les offres gratuites <span>&#8599;</span></a></div>
+    {% if free_courses or free_products %}<div class="market-course-grid">{% for product in free_products %}{% include "marketplace/_product_card.html" with product=product %}{% endfor %}{% for course in free_courses %}{% include "marketplace/_course_card.html" with course=course %}{% endfor %}</div>{% else %}<div class="market-empty">Les offres gratuites seront affich&#233;es ici.</div>{% endif %}
+  </div></section>
+
+  <section class="market-seller-cta"><div class="wrap market-seller-panel"><div><p class="section-kicker">VOUS AVEZ UNE EXPERTISE &#192; PARTAGER ?</p><h2>Transformez vos connaissances<br>en nouvelles opportunit&#233;s.</h2><p>Rejoignez les cr&#233;ateurs qui transmettent leur savoir et valorisent leurs ressources.</p></div><a class="button button-primary" href="{% url 'seller_application' %}">D&eacute;poser ma candidature <span>&#8599;</span></a></div></section>
+</main>
+<footer class="site-footer marketplace-footer"><div class="wrap footer-inner"><div class="footer-brand"><a class="brand" href="/"><span class="brand-mark"><img src="{% static 'images/logo-cropped.jpeg' %}" alt=""></span><span class="brand-name">ZENOBEGLOBE<span>MARKETPLACE</span></span></a><p>Le savoir se partage,<br>les comp&#233;tences se valorisent.</p></div><div class="footer-col"><strong>Explorer</strong><a href="{% url 'marketplace_list' %}">Catalogue</a><a href="#categories">Cat&#233;gories</a><a href="#evenements">&#201;v&#233;nements</a></div><div class="footer-col"><strong>Participer</strong><a href="{% url 'seller_application' %}">Devenir vendeur</a><a href="{% url 'accounts:signup' %}">Cr&#233;er un compte</a></div><div class="footer-contact"><strong>Une question ?</strong><p>Contactez l&#8217;&#233;quipe ZENOBEGLOBE.</p><a href="mailto:zenobeglobe@gmail.com">Nous contacter <span>&#8599;</span></a></div></div><div class="footer-bottom wrap"><span>&#169; 2026 ZENOBEGLOBE. Tous droits r&#233;serv&#233;s.</span></div></footer>
+{% endblock %}

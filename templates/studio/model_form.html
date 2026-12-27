@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — Studio ZENOGLOBE{% endblock %}
+{% block content %}
+{% include "includes/site_header.html" with active_page="formateur" header_variant="catalog" %}
+<main class="studio-page"><div class="wrap"><a class="studio-back" href="{{ back_url }}">← Retour</a>
+  <section class="studio-form-panel narrow"><header><p class="section-kicker">{% if staff_mode %}CONSOLE DE GESTION{% else %}STUDIO CRÉATEUR{% endif %}</p><h1>{{ title }}</h1>{% if subtitle %}<p>{{ subtitle }}</p>{% endif %}</header>
+    <form method="post" {% if multipart %}enctype="multipart/form-data"{% endif %} class="studio-form">{% csrf_token %}{% if form.non_field_errors %}<div class="studio-form-errors">{{ form.non_field_errors }}</div>{% endif %}{% for field in form %}<div class="studio-field{% if field.field.widget.input_type == 'checkbox' %} check-field{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}<div class="studio-form-actions"><button class="button button-primary" type="submit">Enregistrer <span>→</span></button><a class="button button-secondary" href="{{ back_url }}">Annuler</a></div></form>
+  </section>
+</div></main>
+{% endblock %}

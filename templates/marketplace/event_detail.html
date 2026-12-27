@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }} &middot; &eacute;v&eacute;nement ZENOGLOBE{% endblock %}
+{% block content %}
+{% include "includes/site_header.html" with active_page="evenements" header_variant="catalog" %}
+<main class="public-event-page wrap">
+  <a class="studio-back" href="/#evenements">&larr; Tous les &eacute;v&eacute;nements</a>
+  {% if messages %}<div class="studio-messages">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+  <article class="public-event-card">
+    {% if event.image_url %}<img class="public-event-cover" src="{{ event.image_url }}" alt="Affiche de {{ event.title }}">{% endif %}
+    <div class="public-event-copy"><p class="section-kicker">{{ event.get_event_type_display }}{% if event.city %} &middot; {{ event.city }}{% endif %}</p><h1>{{ event.title }}</h1><p class="public-event-summary">{{ event.summary }}</p>
+      <div class="public-event-facts"><span>Date : {{ event.starts_at|date:"l j F Y, H:i" }}{% if event.ends_at %} &middot; {{ event.ends_at|date:"H:i" }}{% endif %}</span>{% if event.venue or event.city %}<span>Lieu : {{ event.venue }}{% if event.venue and event.city %}, {% endif %}{{ event.city }}</span>{% endif %}<span>Tarif : {% if event.ticket_price %}{{ event.ticket_price }} FCFA{% else %}Gratuit{% endif %}</span>{% if remaining_places != None %}<span>Places restantes : {{ remaining_places }}</span>{% endif %}</div>
+      {% if event.description %}<div class="public-event-description">{{ event.description|linebreaks }}</div>{% endif %}
+      <div class="public-event-action">{% if reservation and reservation.status != "cancelled" %}<div class="event-reservation-state"><strong>{{ reservation.get_status_display }}</strong><span>{% if reservation.payment_status == "paid" %}Paiement confirm&eacute;{% elif reservation.payment_status == "failed" %}Paiement non abouti{% elif reservation.payment_status == "pending" %}Paiement WhatsApp en attente de confirmation{% else %}Votre place est r&eacute;serv&eacute;e{% endif %}</span>{% if reservation.status == "pending_payment" and event.starts_at > now %}<form method="post" action="{% url 'start_event_payment' event.slug %}">{% csrf_token %}<button class="button button-primary" type="submit">Payer via WhatsApp <span>&#8594;</span></button></form>{% endif %}</div>{% if event.starts_at > now %}<form method="post" action="{% url 'cancel_event_reservation' event.slug %}">{% csrf_token %}<button class="button button-secondary" type="submit">Annuler ma r&eacute;servation</button></form>{% endif %}{% elif remaining_places == 0 %}<span class="event-sold-out">Complet</span>{% elif event.starts_at <= now %}<span class="event-sold-out">Inscriptions termin&eacute;es</span>{% elif user.is_authenticated %}<form method="post" action="{% url 'reserve_event' event.slug %}">{% csrf_token %}<button class="button button-primary" type="submit">{% if event.ticket_price %}R&eacute;server mon billet{% else %}R&eacute;server ma place gratuite{% endif %} <span>&#8594;</span></button></form>{% else %}<a class="button button-primary" href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">Connectez-vous pour r&eacute;server <span>&#8594;</span></a>{% endif %}</div>
+      {% if event.ticket_price %}<p class="event-payment-note">Le paiement se fait par WhatsApp au +237 655 41 01 29. Envoyez la capture; le billet sera confirm&eacute; apr&egrave;s validation manuelle.</p>{% endif %}
+      {% if reservation %}{% include "marketplace/includes/event_payment_history.html" with reservation=reservation %}{% endif %}
+    </div>
+  </article>
+</main>
+{% endblock %}

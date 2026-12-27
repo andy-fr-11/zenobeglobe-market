@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Confirmez votre nouvelle adresse — ZENOBEGLOBE{% endblock %}
+{% block content %}
+{% include "includes/site_header.html" with active_page="profil" header_variant="catalog" %}
+<main class="account-security-page wrap"><section class="account-security-card"><p class="section-kicker">NOUVELLE ADRESSE</p><h1>Confirmez votre adresse e-mail.</h1><p>Un lien a &eacute;t&eacute; envoy&eacute; &agrave; <strong>{{ email }}</strong>. Votre compte sera r&eacute;activ&eacute; apr&egrave;s confirmation.</p><p class="account-muted">En d&eacute;veloppement, le lien appara&icirc;t dans le terminal o&ugrave; Django est lanc&eacute;.</p></section></main>
+{% endblock %}

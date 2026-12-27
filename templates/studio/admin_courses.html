@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Gestion des formations — Console{% endblock %}
+{% block content %}
+{% include "includes/site_header.html" with active_page="gestion" header_variant="catalog" %}
+<main class="studio-page"><div class="wrap"><a class="studio-back" href="{% url 'staff_console' %}">← Console de gestion</a>
+  <header class="studio-heading"><div><p class="section-kicker">CATALOGUE PÉDAGOGIQUE</p><h1>Formations</h1><p>Gérez les fiches, les programmes, les contenus et les évaluations depuis le site.</p></div><a class="button button-primary" href="{% url 'studio_course_create' %}">Créer une formation <span>＋</span></a></header>
+  <div class="studio-table-wrap"><table class="studio-table"><thead><tr><th>Formation</th><th>Formateur</th><th>Mode</th><th>État</th><th>Actions</th></tr></thead><tbody>{% for course in courses %}<tr><td><strong>{{ course.title }}</strong><small>{{ course.get_category_display }}</small></td><td>{{ course.instructor.get_full_name|default:course.instructor.username|default:"Équipe ZENOBEGLOBE" }}</td><td>{{ course.get_learning_mode_display }}</td><td>{% if course.is_published %}Publiée{% else %}Brouillon{% endif %}</td><td class="course-admin-actions"><a href="{% url 'studio_course_content' course.id %}">Gérer le contenu</a><a href="{% url 'studio_course_edit' course.id %}">Modifier la fiche</a><a href="{% url 'course_detail' course.slug %}" target="_blank" rel="noopener">Voir la fiche</a></td></tr>{% empty %}<tr><td colspan="5">Aucune formation n'a été créée.</td></tr>{% endfor %}</tbody></table></div>
+</div></main>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Mes offres — ZENOGLOBE ACADEMY{% endblock %}
+{% block content %}
+{% include "includes/site_header.html" with active_page="vendeur" header_variant="catalog" %}
+<main class="seller-product-page wrap">
+  <header class="seller-products-heading"><div><p class="section-kicker">ESPACE CRÉATEUR</p><h1>Mes offres</h1><p>Gérez vos produits numériques et suivez leur validation.</p></div><a class="button button-secondary" href="{% url 'creator_finances' %}">Mes revenus</a><a class="button button-primary" href="{% url 'seller_product_create' %}">Créer une offre <span>＋</span></a></header>
+  {% if messages %}{% for message in messages %}<div class="seller-product-message">{{ message }}</div>{% endfor %}{% endif %}
+  {% if products %}<div class="seller-products-grid">{% for product in products %}<article class="seller-product-card">
+    <div class="seller-product-card-top">{% if product.cover_image %}<img src="{{ product.cover_image.url }}" alt="Visuel de {{ product.title }}">{% elif product.image_url %}<img src="{{ product.image_url }}" alt="Visuel de {{ product.title }}">{% else %}<span class="seller-product-placeholder">ZG</span>{% endif %}<span class="seller-product-status status-{{ product.review_status }}">{{ product.get_review_status_display }}</span></div>
+    <p class="section-kicker">{{ product.get_product_type_display }} · {{ product.get_category_display }}</p><h2>{{ product.title }}</h2><p>{{ product.short_description }}</p><strong>{% if product.price_fcfa %}{{ product.price_fcfa }} FCFA{% else %}Gratuit{% endif %}</strong>
+    <div class="seller-product-card-actions"><a href="{% url 'seller_product_edit' product.id %}">Modifier</a><a href="{% url 'seller_product_preview' product.id %}">Prévisualiser</a>{% if product.is_published %}<a href="{% url 'digital_product_detail' product.slug %}">Voir en ligne</a>{% endif %}</div>
+    <details class="seller-product-history"><summary>Historique de publication</summary><ol>{% for entry in product.status_history.all %}<li><span class="seller-history-status">{{ entry.get_status_display }}</span><time>{{ entry.created_at|date:"j F Y à H:i" }}</time>{% if entry.changed_by %}<small>par {{ entry.changed_by.get_full_name|default:entry.changed_by.username }}</small>{% endif %}{% if entry.note %}<p>{{ entry.note }}</p>{% endif %}</li>{% empty %}<li><p>Aucun changement de statut pour le moment.</p></li>{% endfor %}</ol></details>
+  </article>{% endfor %}</div>{% else %}<section class="seller-product-empty"><span>✦</span><h2>Votre espace de vente commence ici</h2><p>Créez une offre avec son visuel, son prix et son fichier pour la soumettre à l'équipe.</p><a class="button button-secondary" href="{% url 'creator_finances' %}">Mes revenus</a><a class="button button-primary" href="{% url 'seller_product_create' %}">Créer ma première offre</a></section>{% endif %}
+</main>
+{% endblock %}

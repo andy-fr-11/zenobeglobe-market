@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Certificat {{ certificate.number }} &#8212; ZENOGLOBE ACADEMY{% endblock %}
+{% block content %}
+{% include "includes/site_header.html" with active_page="learner" header_variant="catalog" %}
+<main class="certificate-page">
+  <article class="certificate-sheet">
+    <div class="certificate-emblem"><img src="{% static 'images/logo-cropped.jpeg' %}" alt="Logo ZENOGLOBE ACADEMY"></div>
+    <p class="section-kicker">ZENOGLOBE ACADEMY</p>
+    <p class="certificate-overline">CERTIFICAT DE REUSSITE</p>
+    <h1>Felicitation, {{ certificate.enrollment.user.get_full_name|default:certificate.enrollment.user.username }} !</h1>
+    <p class="certificate-copy">Ce certificat atteste que vous avez suivi et termine avec succes la formation</p>
+    <h2>{{ certificate.enrollment.course.title }}</h2>
+    <p class="certificate-copy">Votre engagement et votre travail vous ont permis de mener ce parcours jusqu'a son terme.</p>
+    <div class="certificate-signature"><span>Delivre le {{ certificate.issued_at|date:"d/m/Y" }}</span><span>ZENOGLOBE ACADEMY</span></div>
+    <p class="certificate-number">Numero de verification : {{ certificate.number }}</p>
+    <div class="certificate-actions"><button class="button button-primary" type="button" onclick="window.print()">Imprimer / enregistrer en PDF</button><a href="{% url 'student_dashboard' %}">Retour a mon espace</a></div>
+  </article>
+</main>
+{% endblock %}

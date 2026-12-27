@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}V&eacute;rifiez votre adresse — ZENOBEGLOBE{% endblock %}
+{% block content %}
+{% include "includes/site_header.html" with active_page="profil" header_variant="catalog" %}
+<main class="account-security-page wrap"><section class="account-security-card"><p class="section-kicker">UNE DERNI&Egrave;RE &Eacute;TAPE</p><h1>V&eacute;rifiez votre adresse e-mail.</h1><p>Un lien de confirmation vient d&rsquo;&ecirc;tre envoy&eacute; &agrave; <strong>{{ email }}</strong>. Ouvrez-le pour activer votre compte.</p><p class="account-muted">En d&eacute;veloppement, le lien de confirmation appara&icirc;t dans le terminal o&ugrave; Django est lanc&eacute;.</p><a href="{% url 'accounts:resend_verification' %}">Renvoyer un lien de confirmation</a></section></main>
+{% endblock %}

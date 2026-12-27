@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}V&eacute;rifiez votre bo&icirc;te e-mail — ZENOBEGLOBE{% endblock %}
+{% block content %}
+{% include "includes/site_header.html" with active_page="profil" header_variant="catalog" %}
+<main class="account-security-page wrap"><section class="account-security-card"><p class="section-kicker">DEMANDE TRAIT&Eacute;E</p><h1>V&eacute;rifiez votre bo&icirc;te e-mail.</h1><p>Si cette adresse correspond &agrave; un compte qui attend une confirmation, un nouveau lien vient d&rsquo;&ecirc;tre envoy&eacute;.</p><a href="{% url 'accounts:login' %}">Retour &agrave; la connexion</a></section></main>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Adresse confirm&eacute;e — ZENOBEGLOBE{% endblock %}
+{% block content %}
+{% include "includes/site_header.html" with active_page="profil" header_variant="catalog" %}
+<main class="account-security-page wrap"><section class="account-security-card"><p class="section-kicker">COMPTE ACTIV&Eacute;</p><h1>Votre adresse est confirm&eacute;e.</h1><p>Votre compte est maintenant activ&eacute;. Vous pouvez vous connecter et acc&eacute;der &agrave; votre espace.</p><a class="button button-primary" href="{{ login_url }}">Se connecter <span>&#8594;</span></a></section></main>
+{% endblock %}
