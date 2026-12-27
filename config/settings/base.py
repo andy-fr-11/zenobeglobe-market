@@ -43,7 +43,22 @@ TEMPLATES = [{
 }]
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
-DATABASES = {"default": dj_database_url.config(default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}")}
+database_url = os.getenv("DATABASE_URL")
+if not database_url:
+    database_url = next(
+        (
+            value
+            for name, value in os.environ.items()
+            if name.endswith("_DATABASE_URL")
+            and value.startswith(("postgres://", "postgresql://"))
+        ),
+        None,
+    )
+DATABASES = {
+    "default": dj_database_url.config(
+        default=database_url or f"sqlite:///{BASE_DIR / 'db.sqlite3'}"
+    )
+}
 AUTH_USER_MODEL = "accounts.User"
 LOGIN_URL = "accounts:login"
 LOGIN_REDIRECT_URL = "home"
