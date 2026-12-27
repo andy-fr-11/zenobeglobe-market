@@ -6,6 +6,8 @@ from django.db import models
 from django.db.models import Q
 from django.utils import timezone
 
+from .storage import PrivateVercelBlobStorage, PublicVercelBlobStorage
+
 
 class Course(models.Model):
     class Category(models.TextChoices):
@@ -89,8 +91,8 @@ class DigitalProduct(models.Model):
     description = models.TextField()
     price_fcfa = models.PositiveIntegerField(default=0)
     image_url = models.URLField(blank=True)
-    cover_image = models.FileField(upload_to="marketplace_covers/%Y/%m/", blank=True)
-    file = models.FileField(upload_to="marketplace_products/%Y/%m/", blank=True)
+    cover_image = models.FileField(upload_to="marketplace_covers/%Y/%m/", storage=PublicVercelBlobStorage(), blank=True)
+    file = models.FileField(upload_to="marketplace_products/%Y/%m/", storage=PrivateVercelBlobStorage(), blank=True)
     access_conditions = models.TextField(blank=True, help_text="Précisez comment l'acheteur ou le lecteur accède au contenu.")
     external_url = models.URLField(blank=True, help_text="Lien vers l’aperçu ou la page du partenaire, pour les livres externes.")
     is_external = models.BooleanField(default=False)
@@ -523,7 +525,7 @@ class Lesson(models.Model):
 class LessonResource(models.Model):
     lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="resources")
     title = models.CharField(max_length=180)
-    file = models.FileField(upload_to="course_resources/%Y/%m/", blank=True)
+    file = models.FileField(upload_to="course_resources/%Y/%m/", storage=PrivateVercelBlobStorage(), blank=True)
     external_url = models.URLField(blank=True, help_text="Utiliser une URL externe si le fichier n’est pas t\u00e9l\u00e9vers\u00e9.")
     position = models.PositiveSmallIntegerField(default=1)
 

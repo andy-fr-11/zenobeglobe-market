@@ -6,6 +6,7 @@ urlpatterns = [
     path("", views.home, name="home"),
     path("catalogue/", views.marketplace_list, name="marketplace_list"),
     path("produits/<slug:slug>/", views.digital_product_detail, name="digital_product_detail"),
+    path("fichiers/prives/<path:storage_path>/", views.private_media_file, name="private_media_file"),
     path("panier/", views.cart_detail, name="cart_detail"),
     path("panier/ajouter/<int:product_id>/", views.cart_add, name="cart_add"),
     path("panier/ajouter/formation/<int:course_id>/", views.cart_add_course, name="cart_add_course"),

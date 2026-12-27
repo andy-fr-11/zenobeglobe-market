@@ -775,6 +775,38 @@ def order_item_download(request, order_number, item_id):
     return FileResponse(item.product.file.open("rb"), as_attachment=True, filename=filename)
 
 
+def private_media_file(request, storage_path):
+    """Stream a private Blob only after checking product or course access."""
+    product = DigitalProduct.objects.filter(file=storage_path).select_related("creator").first()
+    if product:
+        is_owner = request.user.is_authenticated and (
+            request.user.is_staff or request.user.is_superuser or product.creator_id == request.user.id
+        )
+        is_free_public = product.is_published and product.price_fcfa == 0
+        has_order = request.user.is_authenticated and Order.objects.filter(
+            user=request.user,
+            status=Order.Status.CONFIRMED,
+            items__product=product,
+        ).exists()
+        if not (is_owner or is_free_public or has_order):
+            if not request.user.is_authenticated:
+                return redirect_to_login(request.get_full_path(), reverse("accounts:login"))
+            return HttpResponseForbidden("L'achat confirmé de ce produit est requis.")
+        return FileResponse(product.file.open("rb"), filename=Path(product.file.name).name)
+
+    resource = LessonResource.objects.filter(file=storage_path).select_related(
+        "lesson", "lesson__module__course"
+    ).first()
+    if not resource:
+        raise Http404
+    course = resource.lesson.module.course
+    if not resource.lesson.is_preview and not _can_access_course(request.user, course):
+        if not request.user.is_authenticated:
+            return redirect_to_login(request.get_full_path(), reverse("accounts:login"))
+        return HttpResponseForbidden("Inscription à la formation requise.")
+    return FileResponse(resource.file.open("rb"), as_attachment=True, filename=Path(resource.file.name).name)
+
+
 @login_required
 def staff_order_list(request):
     if not request.user.is_staff:
