@@ -3,7 +3,7 @@
 {% block content %}
 {% include "includes/site_header.html" with active_page="achats" header_variant="catalog" %}
 <main class="commerce-page wrap">
-  <a class="studio-back" href="{% url 'order_history' %}">&larr; Mes achats</a>
+  <a class="studio-back" href="{% url 'order_history' %}"> Mes achats</a>
   <header class="commerce-heading">
     <p class="section-kicker">COMMANDE {{ order.number }}</p>
     <h1>D&eacute;tail de la commande<span>.</span></h1>
@@ -13,7 +13,7 @@
     <div class="commerce-payment-pending">
       <strong>{% if order.payment_status == "failed" %}Paiement non abouti{% else %}Paiement en attente{% endif %}</strong>
       <span>{% if order.payment_status == "failed" %}Aucun acc&egrave;s n'a &eacute;t&eacute; activ&eacute;. Vous pouvez r&eacute;essayer votre paiement.{% else %}Votre commande est enregistr&eacute;e. Ouvrez WhatsApp pour payer et envoyez la capture. L'acc&egrave;s sera activ&eacute; apr&egrave;s validation par l'equipe.{% endif %}</span>
-      <form method="post" action="{% url 'start_order_payment' order.number %}">{% csrf_token %}<button class="button button-primary" type="submit">Payer via WhatsApp <span>&#8594;</span></button></form><small>WhatsApp paiement : +237 655 41 01 29</small>
+      <form method="post" action="{% url 'start_order_payment' order.number %}">{% csrf_token %}<button class="button button-primary" type="submit">Payer via WhatsApp </button></form><small>WhatsApp paiement : +237 655 41 01 29</small>
     </div>
   {% endif %}
   <section class="commerce-order-items">
@@ -22,9 +22,9 @@
         <div><strong>{{ item.product_title }}</strong><span>{{ item.quantity }} &times; {{ item.unit_price_fcfa }} FCFA</span></div>
         <strong>{{ item.line_total_fcfa }} FCFA</strong>
         {% if order.status == "confirmed" and item.product and item.product.file %}
-          <form method="post" action="{% url 'order_item_download' order.number item.id %}">{% csrf_token %}<button type="submit">T&eacute;l&eacute;charger <span>&#8595;</span></button></form>
+          <form method="post" action="{% url 'order_item_download' order.number item.id %}">{% csrf_token %}<button type="submit">T&eacute;l&eacute;charger </button></form>
         {% elif order.status == "confirmed" and item.course %}
-          <a class="commerce-course-access" href="{% url 'course_detail' item.course.slug %}">Acc&eacute;der &agrave; la formation <span>&#8594;</span></a>
+          <a class="commerce-course-access" href="{% url 'course_detail' item.course.slug %}">Acc&eacute;der &agrave; la formation </a>
         {% endif %}
       </article>
     {% endfor %}

@@ -2,13 +2,13 @@
 {% load static %}
 {% block title %}{{ assessment.title }} — {{ course.title }}{% endblock %}
 {% block content %}
-<header class="site-header catalog-header"><div class="header-inner wrap"><a class="brand" href="{% url 'student_dashboard' %}" aria-label="Mon espace apprenant"><span class="brand-mark"><img src="{% static 'images/logo-cropped.jpeg' %}" alt=""></span><span class="brand-name">ZENOBEGLOBE<span>ACADEMY</span></span></a><a class="lesson-exit" href="{% url 'course_detail' slug=course.slug %}">Retour à la formation <span>↗</span></a></div></header>
+<header class="site-header catalog-header"><div class="header-inner wrap"><a class="brand" href="{% url 'student_dashboard' %}" aria-label="Mon espace apprenant"><span class="brand-mark"><img src="{% static 'images/logo-cropped.jpeg' %}" alt=""></span><span class="brand-name">ZENOBEGLOBE<span>ACADEMY</span></span></a><a class="lesson-exit" href="{% url 'course_detail' slug=course.slug %}">Retour à la formation </a></div></header>
 <main class="assessment-page"><div class="assessment-panel wrap">
   <p class="section-kicker">ÉVALUATION · {{ course.title }}</p><h1>{{ assessment.title }}</h1>
   {% if assessment.instructions %}<div class="assessment-instructions">{{ assessment.instructions|linebreaks }}</div>{% endif %}
   <p class="assessment-threshold">{{ questions|length }} question{{ questions|length|pluralize }} · Seuil de réussite : {{ assessment.passing_score }} %</p>
   {% if messages %}<div class="lesson-notices">{% for message in messages %}<p class="{{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
   {% if latest_attempt %}<div class="assessment-result{% if latest_attempt.passed %} passed{% else %} not-passed{% endif %}"><strong>{% if latest_attempt.passed %}Évaluation réussie{% else %}Continuez vos efforts{% endif %}</strong><span>{{ latest_attempt.score }} %</span><small>Tentative du {{ latest_attempt.submitted_at|date:"d/m/Y H:i" }}</small></div>{% endif %}
-  <form method="post" class="assessment-form">{% csrf_token %}{% for field in form %}<fieldset class="assessment-question"><legend>{{ forloop.counter }}. {{ field.label }}</legend>{% for choice in field %}<label class="assessment-choice">{{ choice.tag }}<span>{{ choice.choice_label }}</span></label>{% endfor %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</fieldset>{% endfor %}<button class="button button-primary" type="submit">Envoyer mes réponses <span>→</span></button></form>
+  <form method="post" class="assessment-form">{% csrf_token %}{% for field in form %}<fieldset class="assessment-question"><legend>{{ forloop.counter }}. {{ field.label }}</legend>{% for choice in field %}<label class="assessment-choice">{{ choice.tag }}<span>{{ choice.choice_label }}</span></label>{% endfor %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</fieldset>{% endfor %}<button class="button button-primary" type="submit">Envoyer mes réponses </button></form>
 </div></main>
 {% endblock %}

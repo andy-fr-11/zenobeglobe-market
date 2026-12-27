@@ -2,7 +2,7 @@
 {% block title %}Résultats des évaluations — Console{% endblock %}
 {% block content %}
 {% include "includes/site_header.html" with active_page="gestion" header_variant="catalog" %}
-<main class="studio-page"><div class="wrap"><a class="studio-back" href="{% url 'staff_console' %}">← Console de gestion</a><header class="studio-heading"><div><p class="section-kicker">RÉSULTATS</p><h1>Tentatives d'évaluation</h1><p>Consultez les résultats par apprenant et par formation.</p></div></header>
+<main class="studio-page"><div class="wrap"><a class="studio-back" href="{% url 'staff_console' %}"> Console de gestion</a><header class="studio-heading"><div><p class="section-kicker">RÉSULTATS</p><h1>Tentatives d'évaluation</h1><p>Consultez les résultats par apprenant et par formation.</p></div></header>
   <div class="studio-table-wrap"><table class="studio-table"><thead><tr><th>Apprenant</th><th>Évaluation</th><th>Formation</th><th>Résultat</th><th>Date</th></tr></thead><tbody>{% for attempt in attempts %}<tr><td>{{ attempt.enrollment.user.get_full_name|default:attempt.enrollment.user.username }}</td><td>{{ attempt.assessment.title }}</td><td>{{ attempt.assessment.course.title }}</td><td><strong>{{ attempt.score }} %</strong> · {% if attempt.passed %}Réussie{% else %}À reprendre{% endif %}</td><td>{{ attempt.submitted_at|date:"d/m/Y H:i" }}</td></tr>{% empty %}<tr><td colspan="5">Aucune tentative pour le moment.</td></tr>{% endfor %}</tbody></table></div>
 </div></main>
 {% endblock %}

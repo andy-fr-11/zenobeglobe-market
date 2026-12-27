@@ -8,6 +8,6 @@
     <p class="course-meta">{{ product.get_category_display }}{% if product.creator %} <i></i> {{ product.creator.get_full_name|default:product.creator.username }}{% endif %}</p>
     <h3><a href="{% url 'digital_product_detail' slug=product.slug %}">{{ product.title }}</a></h3>
     <p class="course-summary">{{ product.short_description }}</p>
-    <div class="course-card-bottom"><strong>{% if product.is_external %}Librairie partenaire{% elif product.price_fcfa %}{{ product.price_fcfa }} FCFA{% else %}Gratuit{% endif %}</strong><a href="{% url 'digital_product_detail' slug=product.slug %}">{% if product.is_external %}Voir le livre{% else %}Voir l'aper&ccedil;u{% endif %} <span>&#8599;</span></a></div>
+    <div class="course-card-bottom"><strong>{% if product.is_external %}Librairie partenaire{% elif product.price_fcfa %}{{ product.price_fcfa }} FCFA{% else %}Gratuit{% endif %}</strong><a href="{% url 'digital_product_detail' slug=product.slug %}">{% if product.is_external %}Voir le livre{% else %}Voir l'aper&ccedil;u{% endif %} </a></div>
   </div>
 </article>

@@ -3,7 +3,7 @@
 {% block content %}
 {% include "includes/site_header.html" with active_page="vendeur" header_variant="catalog" %}
 <main class="seller-product-page wrap">
-  <a class="course-back" href="{% url 'seller_products' %}">← Mes offres</a>
+  <a class="course-back" href="{% url 'seller_products' %}"> Mes offres</a>
   <section class="seller-product-panel">
     <header><p class="section-kicker">ESPACE CRÉATEUR</p><h1>{% if product %}Modifier l'offre{% else %}Créer une nouvelle offre{% endif %}</h1><p>Complétez les informations, ajoutez un visuel et joignez le contenu que vous proposez.</p>
       {% if product %}<span class="seller-product-status">{{ product.get_review_status_display }}</span>{% endif %}</header>

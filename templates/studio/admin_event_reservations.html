@@ -2,7 +2,7 @@
 {% block title %}Participants &middot; {{ event.title }}{% endblock %}
 {% block content %}
 {% include "includes/site_header.html" with active_page="gestion" header_variant="catalog" %}
-<main class="studio-page"><div class="wrap"><a class="studio-back" href="{% url 'staff_event_list' %}">&larr; Gestion des &eacute;v&eacute;nements</a>
+<main class="studio-page"><div class="wrap"><a class="studio-back" href="{% url 'staff_event_list' %}"> Gestion des &eacute;v&eacute;nements</a>
   {% if messages %}<div class="studio-messages">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
   <header class="studio-heading"><div><p class="section-kicker">SUIVI DES BILLETS ET DES PR&Eacute;SENCES</p><h1>{{ event.title }}</h1><p>{{ event.starts_at|date:"d/m/Y H:i" }} &middot; {% if event.capacity %}{{ event.reservations.count }}/{{ event.capacity }} places r&eacute;serv&eacute;es{% else %}{{ event.reservations.count }} r&eacute;servations{% endif %}</p></div></header>
   <section class="event-notify-panel"><h2>Informer les participants</h2><form method="post" action="{% url 'staff_event_notify_participants' event.id %}" class="event-notify-form">{% csrf_token %}<label>Objet<input name="subject" maxlength="180" placeholder="Informations pour {{ event.title }}"></label><label>Message<textarea name="message" rows="3" required placeholder="Partagez une mise &agrave; jour pratique avec les personnes ayant un billet confirm&eacute;."></textarea></label><button class="button button-primary" type="submit">Envoyer la notification</button></form></section>

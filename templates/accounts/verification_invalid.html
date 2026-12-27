@@ -2,5 +2,5 @@
 {% block title %}Lien de confirmation invalide — ZENOBEGLOBE{% endblock %}
 {% block content %}
 {% include "includes/site_header.html" with active_page="profil" header_variant="catalog" %}
-<main class="account-security-page wrap"><section class="account-security-card"><p class="section-kicker">CONFIRMATION E-MAIL</p><h1>{% if expired %}Ce lien a expir&eacute;.{% else %}Ce lien n&rsquo;est pas valide.{% endif %}</h1><p>Demandez un nouveau lien de confirmation pour activer votre compte.</p><a class="button button-primary" href="{% url 'accounts:resend_verification' %}">Renvoyer le lien <span>&#8594;</span></a></section></main>
+<main class="account-security-page wrap"><section class="account-security-card"><p class="section-kicker">CONFIRMATION E-MAIL</p><h1>{% if expired %}Ce lien a expir&eacute;.{% else %}Ce lien n&rsquo;est pas valide.{% endif %}</h1><p>Demandez un nouveau lien de confirmation pour activer votre compte.</p><a class="button button-primary" href="{% url 'accounts:resend_verification' %}">Renvoyer le lien </a></section></main>
 {% endblock %}

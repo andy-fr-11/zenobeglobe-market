@@ -8,6 +8,6 @@
     <p class="course-meta">{{ course.get_level_display }} <i></i> {{ course.duration_weeks }} semaine{{ course.duration_weeks|pluralize }}</p>
     <h3><a href="{% url 'course_detail' slug=course.slug %}">{{ course.title }}</a></h3>
     <p class="course-summary">{{ course.short_description }}</p>
-    <div class="course-card-bottom"><strong>{% if course.price_fcfa %}{{ course.price_fcfa }} XAF{% else %}Gratuit{% endif %}</strong><a href="{% url 'course_detail' slug=course.slug %}">Voir l'offre <span>&#8599;</span></a></div>
+    <div class="course-card-bottom"><strong>{% if course.price_fcfa %}{{ course.price_fcfa }} XAF{% else %}Gratuit{% endif %}</strong><a href="{% url 'course_detail' slug=course.slug %}">Voir l'offre </a></div>
   </div>
 </article>

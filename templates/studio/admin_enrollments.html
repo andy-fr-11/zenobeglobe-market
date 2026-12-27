@@ -2,7 +2,7 @@
 {% block title %}Inscriptions — Console{% endblock %}
 {% block content %}
 {% include "includes/site_header.html" with active_page="gestion" header_variant="catalog" %}
-<main class="studio-page"><div class="wrap"><a class="studio-back" href="{% url 'staff_console' %}">← Console de gestion</a><header class="studio-heading"><div><p class="section-kicker">APPRENANTS</p><h1>Inscriptions</h1><p>Consultez les inscriptions et inscrivez un apprenant à une formation.</p></div><a class="button button-primary" href="{% url 'staff_enrollment_create' %}">Ajouter une inscription <span>＋</span></a></header>
+<main class="studio-page"><div class="wrap"><a class="studio-back" href="{% url 'staff_console' %}"> Console de gestion</a><header class="studio-heading"><div><p class="section-kicker">APPRENANTS</p><h1>Inscriptions</h1><p>Consultez les inscriptions et inscrivez un apprenant à une formation.</p></div><a class="button button-primary" href="{% url 'staff_enrollment_create' %}">Ajouter une inscription <span>＋</span></a></header>
   <div class="studio-table-wrap"><table class="studio-table"><thead><tr><th>Apprenant</th><th>Formation</th><th>Date</th><th>Progression</th></tr></thead><tbody>{% for enrollment in enrollments %}<tr><td><strong>{{ enrollment.user.get_full_name|default:enrollment.user.username }}</strong><small>{{ enrollment.user.email }}</small></td><td>{{ enrollment.course.title }}</td><td>{{ enrollment.enrolled_at|date:"d/m/Y" }}</td><td>{{ enrollment.progress_percent }} %</td></tr>{% empty %}<tr><td colspan="4">Aucune inscription.</td></tr>{% endfor %}</tbody></table></div>
 </div></main>
 {% endblock %}

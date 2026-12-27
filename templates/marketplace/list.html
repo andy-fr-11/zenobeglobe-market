@@ -14,7 +14,7 @@
 {% include "includes/site_header.html" with active_page="catalogue" header_variant="catalog" %}
 <main class="market-catalog-page">
   <section class="catalog-hero market-catalog-hero"><div class="wrap"><p class="section-kicker">APPRENDRE, CR&Eacute;ER, PROGRESSER</p><h1>Un catalogue.<br><strong>Plusieurs fa&ccedil;ons d'avancer.</strong></h1><p>Formations, guides, mod&egrave;les, outils et ressources pour apprendre et faire avancer vos projets.</p>
-    <form class="catalog-search" method="get"><input type="hidden" name="type" value="{{ selected_type }}"><input type="hidden" name="categorie" value="{{ selected_category }}"><input type="hidden" name="niveau" value="{{ selected_level }}"><input type="hidden" name="createur" value="{{ selected_creator }}"><input type="hidden" name="prix" value="{{ price_mode }}"><input type="hidden" name="prix_min" value="{{ min_price }}"><input type="hidden" name="prix_max" value="{{ max_price }}"><input type="hidden" name="tri" value="{{ sort_by }}"><input type="search" name="q" placeholder="Rechercher une formation, un guide, un outil..." value="{{ search_query }}" aria-label="Rechercher dans tout le catalogue"><button type="submit">Rechercher <span>&#8594;</span></button></form>
+    <form class="catalog-search" method="get"><input type="hidden" name="type" value="{{ selected_type }}"><input type="hidden" name="categorie" value="{{ selected_category }}"><input type="hidden" name="niveau" value="{{ selected_level }}"><input type="hidden" name="createur" value="{{ selected_creator }}"><input type="hidden" name="prix" value="{{ price_mode }}"><input type="hidden" name="prix_min" value="{{ min_price }}"><input type="hidden" name="prix_max" value="{{ max_price }}"><input type="hidden" name="tri" value="{{ sort_by }}"><input type="search" name="q" placeholder="Rechercher une formation, un guide, un outil..." value="{{ search_query }}" aria-label="Rechercher dans tout le catalogue"><button type="submit">Rechercher </button></form>
   </div></section>
   <section class="catalog-content wrap market-catalog-content">
     <aside class="catalog-filters"><h2>Filtrer</h2><form method="get" class="market-filter-form" id="market-filter-form">
@@ -35,9 +35,9 @@
         {% for offer in offers %}{% if offer.catalog_kind == "formation" %}{% include "marketplace/_course_card.html" with course=offer %}{% else %}{% include "marketplace/_product_card.html" with product=offer %}{% endif %}{% endfor %}
       </div>
       {% if page_obj.paginator.num_pages > 1 %}<nav class="catalog-pagination" aria-label="Pagination du catalogue">
-        {% if page_obj.has_previous %}<a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">← Précédent</a>{% endif %}
+        {% if page_obj.has_previous %}<a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}"> Précédent</a>{% endif %}
         <span>Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}</span>
-        {% if page_obj.has_next %}<a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Suivant →</a>{% endif %}
+        {% if page_obj.has_next %}<a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Suivant </a>{% endif %}
       </nav>{% endif %}
       {% else %}<div class="catalog-empty"><span>&#9671;</span><h3>{% if search_query %}Aucun résultat{% else %}Le catalogue se prépare{% endif %}</h3><p>{% if search_query %}Essaie un autre terme ou modifie les filtres.{% else %}Les formations et les ressources seront publiées ici.{% endif %}</p></div>{% endif %}
     </div>

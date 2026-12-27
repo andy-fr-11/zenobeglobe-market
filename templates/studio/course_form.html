@@ -3,11 +3,11 @@
 {% block content %}
 {% include "includes/site_header.html" with active_page="formateur" header_variant="catalog" %}
 <main class="studio-page"><div class="wrap">
-  <a class="studio-back" href="{% if course.pk %}{% url 'studio_course_content' course.id %}{% elif staff_mode %}{% url 'staff_course_list' %}{% else %}{% url 'instructor_dashboard' %}{% endif %}">← Retour</a>
+  <a class="studio-back" href="{% if course.pk %}{% url 'studio_course_content' course.id %}{% elif staff_mode %}{% url 'staff_course_list' %}{% else %}{% url 'instructor_dashboard' %}{% endif %}"> Retour</a>
   <section class="studio-form-panel"><header><p class="section-kicker">STUDIO DE FORMATION</p><h1>{% if course.pk %}Modifier la formation{% else %}Créer une formation{% endif %}</h1><p>Définissez son programme, ses prérequis et son mode d'accompagnement.</p></header>
     <form method="post" class="studio-form">{% csrf_token %}{% if form.non_field_errors %}<div class="studio-form-errors">{{ form.non_field_errors }}</div>{% endif %}
       {% for field in form %}<div class="studio-field{% if field.name == 'description' or field.name == 'project_description' or field.name == 'prerequisites' %} wide{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}
-      <div class="studio-form-actions"><button class="button button-primary" type="submit">Enregistrer la formation <span>→</span></button>{% if course.pk %}<a class="button button-secondary" href="{% url 'studio_course_content' course.id %}">Gérer son contenu</a>{% endif %}</div>
+      <div class="studio-form-actions"><button class="button button-primary" type="submit">Enregistrer la formation </button>{% if course.pk %}<a class="button button-secondary" href="{% url 'studio_course_content' course.id %}">Gérer son contenu</a>{% endif %}</div>
     </form>
   </section>
 </div></main>
