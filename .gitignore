@@ -3,6 +3,9 @@ __pycache__/
 *.py[cod]
 .env
 .env.local
+.vercel/
 *.sqlite3
 /staticfiles/
 /media/
+.vercel
+.env*
