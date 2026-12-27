@@ -61,8 +61,17 @@ def user_login(request):
     next_url = _safe_next_url(request)
     if request.user.is_authenticated:
         return redirect(next_url or "home")
-    form = AuthenticationForm(request, data=request.POST or None)
-    form.fields["username"].label = "Nom d'utilisateur"
+    form_data = request.POST.copy() if request.method == "POST" else None
+    if form_data is not None:
+        identifier = (form_data.get("username") or "").strip()
+        if "@" in identifier:
+            account = User.objects.filter(email__iexact=identifier).only("username").first()
+        else:
+            account = User.objects.filter(username__iexact=identifier).only("username").first()
+        if account:
+            form_data["username"] = account.username
+    form = AuthenticationForm(request, data=form_data)
+    form.fields["username"].label = "Nom d'utilisateur ou adresse e-mail"
     form.fields["password"].label = "Mot de passe"
     if request.method == "POST" and form.is_valid():
         login(request, form.get_user())

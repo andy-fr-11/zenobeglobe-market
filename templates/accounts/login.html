@@ -13,7 +13,7 @@
       {% csrf_token %}
       {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
       {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
-      <div class="form-field"><label for="id_username">Nom d’utilisateur</label><input type="text" name="username" id="id_username" autocomplete="username" required autofocus value="{{ form.username.value|default:'' }}">{% if form.username.errors %}<div class="field-error">{{ form.username.errors|striptags }}</div>{% endif %}</div>
+      <div class="form-field"><label for="id_username">Nom d'utilisateur ou adresse e-mail</label><input type="text" name="username" id="id_username" autocomplete="username" required autofocus value="{{ form.username.value|default:'' }}">{% if form.username.errors %}<div class="field-error">{{ form.username.errors|striptags }}</div>{% endif %}</div>
       <div class="form-field"><label for="id_password">Mot de passe</label><div class="password-input-wrap"><input type="password" name="password" id="id_password" autocomplete="current-password" required><button class="password-toggle" type="button" data-password-toggle aria-controls="id_password" aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button></div>{% if form.password.errors %}<div class="field-error">{{ form.password.errors|striptags }}</div>{% endif %}</div>
       <button class="button button-primary signup-submit" type="submit">Se connecter </button>
     </form>
