@@ -11,7 +11,7 @@ from django.utils.deconstruct import deconstructible
 class VercelBlobStorage(Storage):
     """Django file storage backed by one explicitly selected Vercel Blob store."""
 
-    def __init__(self, access="private", store_env="BLOD_STORE_ID"):
+    def __init__(self, access="private", store_env="BLOB_STORE_ID"):
         self.access = access
         self.store_env = store_env
 
@@ -110,7 +110,7 @@ class VercelBlobStorage(Storage):
 @deconstructible
 class PrivateVercelBlobStorage(VercelBlobStorage):
     def __init__(self):
-        super().__init__(access="private", store_env="BLOD_STORE_ID")
+        super().__init__(access="private", store_env="BLOB_STORE_ID")
 
 
 @deconstructible
