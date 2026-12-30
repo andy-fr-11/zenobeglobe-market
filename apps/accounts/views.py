@@ -52,8 +52,14 @@ def signup(request):
     form = LearnerSignUpForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         user = form.save()
-        _send_verification_email(request, user, next_url=next_url)
-        return render(request, "accounts/verification_sent.html", {"email": user.email})
+        if settings.REQUIRE_EMAIL_VERIFICATION:
+            _send_verification_email(request, user, next_url=next_url)
+            return render(request, "accounts/verification_sent.html", {"email": user.email})
+        user.email_verified = True
+        user.is_active = True
+        user.save(update_fields=("email_verified", "is_active"))
+        login(request, user)
+        return redirect(next_url or "home")
     return render(request, "accounts/signup.html", {"form": form, "next_url": next_url})
 
 
