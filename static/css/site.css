@@ -257,3 +257,68 @@
 .marketplace-hero-links .button-secondary{border:1px solid rgba(126,211,255,.48);background:linear-gradient(145deg,rgba(24,49,72,.9),rgba(7,16,29,.92));box-shadow:0 8px 22px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.12);color:#e8f7ff}
 .marketplace-hero-links .button-secondary:hover{transform:translateY(-2px);border-color:rgba(126,211,255,.82);background:linear-gradient(145deg,rgba(33,72,103,.96),rgba(9,22,39,.96));box-shadow:0 13px 26px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.18)}
 .marketplace-hero-links .button:focus-visible,.market-seller-panel>.button:focus-visible{outline:3px solid #a5e4ff;outline-offset:4px}
+
+/* Phone layout: readable navigation, compact hero and clear touch targets. */
+@media(max-width:680px){
+  .site-header .header-inner{width:calc(100% - 28px);gap:12px}
+  .site-header .brand{gap:8px}
+  .site-header .brand-mark{width:38px;height:38px}
+  .site-header .brand-name{font-size:10px}
+  .site-header .brand-name span{font-size:7px;letter-spacing:.24em}
+  .mobile-menu{z-index:40}
+  .mobile-menu summary{width:42px;height:42px;display:grid;place-items:center;border:1px solid #76d7ff45;border-radius:12px;background:linear-gradient(145deg,#15283a,#09121e);box-shadow:0 7px 16px #0005;color:#eaf8ff}
+  .mobile-menu nav{right:0;top:48px;width:min(320px,calc(100vw - 28px));max-height:calc(100svh - 84px);overflow-y:auto;overscroll-behavior:contain;padding:9px;border:1px solid #72d2ff45;border-radius:15px;background:linear-gradient(150deg,#13263a,#080e19 72%);box-shadow:0 22px 55px #000b}
+  .mobile-menu nav a{min-height:44px;display:flex;align-items:center;padding:11px 12px;font:500 13px/1.35 Inter,Arial,sans-serif}
+  .mobile-menu nav>form{margin:4px 6px}
+  .mobile-menu nav>form button{width:100%;min-height:44px;padding:10px 12px;border:1px solid #65caff45;border-radius:9px;background:#10253a;color:#eaf8ff;text-align:left;font:600 13px Inter,Arial,sans-serif}
+  .marketplace-hero{min-height:0}
+  .marketplace-hero-content{padding:108px 0 48px;grid-template-columns:1fr;gap:2px}
+  .market-kicker{max-width:35ch;font-size:9px;line-height:1.6;letter-spacing:.11em}
+  .marketplace-hero h1{font-size:clamp(37px,10.5vw,52px);line-height:1.08;letter-spacing:-.045em;margin:14px 0}
+  .marketplace-hero-copy-text{max-width:38ch;font-size:13px;line-height:1.65}
+  .market-search{width:100%;flex-direction:row;align-items:center;gap:5px;margin-top:18px;padding:5px;border-radius:13px}
+  .market-search input{min-width:0;min-height:44px;padding:0 9px;font-size:12px}
+  .market-search button{min-height:42px;flex:0 0 auto;padding:0 12px;border-radius:9px;font-size:11px}
+  .marketplace-hero-links{display:grid;grid-template-columns:1fr;gap:10px;margin-top:13px}
+  .marketplace-hero-links .button{width:100%;min-height:49px}
+  .marketplace-visual{width:100%;height:300px;margin:8px auto 0;transform:none}
+  .visual-main-card{width:min(270px,74%)}
+  .visual-cover{height:170px}
+  .visual-cube{top:45px;right:23px;width:76px;height:76px;font-size:32px}
+  .visual-resource{top:7%;right:-2%}
+  .visual-live{left:-2%;bottom:11%}
+  .visual-float{max-width:58%;gap:8px;padding:9px 10px}
+  .visual-float strong{font-size:9px;white-space:normal}
+  .visual-float small{font-size:7px}
+  .visual-rating{right:-1%;bottom:0;padding:9px 11px}
+  .market-section{padding:48px 0}
+  .market-section-heading{gap:12px;margin-bottom:19px}
+  .market-section-heading h2{font-size:clamp(27px,7.8vw,36px);line-height:1.15}
+  .market-section-heading>a{white-space:normal;line-height:1.5}
+  .market-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .market-category-card{min-height:122px;padding:12px;border-radius:13px}
+  .market-course-grid{grid-template-columns:1fr;gap:13px}
+  .market-course-card .course-card-image{height:190px}
+  .market-course-card .course-card-body{padding:15px}
+  .market-course-card h3{font-size:15px;line-height:1.4}
+  .market-feature-inner{align-items:flex-start;flex-direction:column;gap:15px}
+  .creator-grid{grid-template-columns:1fr}
+  .market-seller-panel{align-items:stretch;flex-direction:column;gap:16px;padding:21px}
+  .market-seller-panel>.button{width:100%;justify-content:center}
+  .market-seller-panel:after{right:0;font-size:72px}
+  .footer-inner{grid-template-columns:1fr;gap:22px;padding-top:30px;padding-bottom:26px}
+  .footer-brand,.footer-contact{grid-column:auto}
+}
+@media(max-width:380px){
+  .site-header .brand-name{font-size:9px}
+  .site-header .brand-name span{letter-spacing:.19em}
+  .marketplace-hero-content{padding-top:100px}
+  .marketplace-hero h1{font-size:clamp(35px,10.2vw,41px)}
+  .marketplace-hero-copy-text{font-size:12px}
+  .market-search input{font-size:11px}
+  .market-search button{padding-inline:9px;font-size:10px}
+  .marketplace-visual{height:270px}
+  .visual-main-card{width:72%;padding:8px}
+  .visual-cover{height:155px}
+  .visual-float{max-width:56%;padding:8px}
+}
